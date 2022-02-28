@@ -1,0 +1,95 @@
+const dbHelper = require("../../database/dbHelper");
+const responseHttp = require("../../tools/response");
+const { encryptarContrasena, compararContrasena } = require('../../tools/encryption');
+const { generarToken } = require('../../tools/jwt');
+
+var obtenerUsuarios = async (req,res) =>{
+    
+    const databasehelper = new dbHelper();
+    const resHttp = new responseHttp();
+
+    try {
+
+        const datos = await databasehelper.query("SELECT * FROM as_vw_consulta_usuarios_activos");
+        resHttp.respuesta = datos;
+
+        return res.status(200).send(resHttp);
+
+    } catch (error) {
+        resHttp.existeError = true;
+        resHttp.mensaje = error.mensaje;
+
+        return res.status(400).send(resHttp);
+    }
+}
+
+var agregarUsuario = async (req, res) => {
+    const { body } = req;
+    const { nombre, pass, img, estado, codEmpleado, Admin } = body;
+
+    const databasehelper = new dbHelper();
+    const resHttp = new responseHttp();
+
+
+    const passEncryptada = await encryptarContrasena(pass);
+
+    try {
+        const datos = await databasehelper.query("CALL AS_SP_AGREGAR_USUARIO(?,?,?,?,?,?)", [ nombre, passEncryptada, img, estado, codEmpleado, Admin]);
+        resHttp.respuesta = datos;
+        resHttp.mensaje = "Se ha agregado el registro correctamente";
+
+        return res.status(200).send(resHttp);
+
+    } catch (error) {
+        resHttp.existeError = true;
+        resHttp.mensaje = error.mensaje;
+
+        return res.status(400).send(resHttp);
+    }
+
+}
+
+var ingresoApi = async (req, res) => {
+
+    const { body } = req;
+    const { nombre , clave } = body;
+
+    const databasehelper = new dbHelper();
+    const resHttp = new responseHttp();
+
+    try {
+
+        const usuario = await databasehelper.query('SELECT * FROM as_usuarios_sistema WHERE NOM_USUARIO = ?', [nombre]);
+
+        if (usuario.length === 0) {
+            resHttp.existeError = true;
+            resHttp.mensaje = 'Usuario Incorrecto';
+            return res.status(400).send(respuesta);
+        }
+
+        const contrasenaCorrecta = await compararContrasena(clave, usuario[0].PASS_USUARIO);
+
+        if (!contrasenaCorrecta) {
+            resHttp.existeError = true;
+            resHttp.mensaje = 'Contraseña Incorrecta';
+            return res.status(400).send(resHttp);
+        }
+
+        const payload = {
+            id: usuario[0].PK_ID_USUARIO,
+            usuario: usuario[0].NOM_USUARIO
+        };
+
+        const token = generarToken(payload);
+
+        resHttp.respuesta = token;
+        return res.status(200).send(resHttp);
+
+    } catch ({ message }) {
+        resHttp.existeError = true;
+        resHttp.mensaje = message;
+        return res.status(400).send(resHttp);
+    }
+}
+
+module.exports = { obtenerUsuarios, agregarUsuario, ingresoApi }

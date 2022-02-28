@@ -1,0 +1,12 @@
+const express = require("express");
+const app = express.Router();
+
+const { validarToken } = require("../../middlewares/token");
+const { obtenerUsuarios, agregarUsuario, ingresoApi } = require("../../controllers/usuarios/usuariosController");
+
+app.get('/obtenerUsuarios', validarToken, obtenerUsuarios);
+app.post('/agregarUsuario', validarToken, agregarUsuario);
+
+app.post('/ingreso', ingresoApi);
+
+module.exports = app;

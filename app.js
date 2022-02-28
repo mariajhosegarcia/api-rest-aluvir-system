@@ -1,0 +1,16 @@
+var { CONFIG } = require("./config");
+var express = require("express");
+var app = express();
+
+var rutas = require('./src/routes/index');
+
+const port = CONFIG.PORT | 3000;
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+
+app.use('/api', rutas);
+
+app.listen (port, ()=> {
+    console.log('El servidor esta corriendo en el puerto: ' + port)
+})
