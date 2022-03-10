@@ -27,7 +27,7 @@ const agregarMaterial = async (req,res) => {
 
 const actualizarMaterial = async (req,res) => {
     const { body } = req;
-    const { cod, CODIGO, NOMBRE, DETALLE, CODCATEGORIA, PRECIO, EXISTENCIA, MINIMO, MAXIMO } = body; 
+    const { COD, CODIGO, NOMBRE, DETALLE, CODCATEGORIA, PRECIO, EXISTENCIA, MINIMO, MAXIMO } = body; 
 
     const databasehelper = new dbHelper();
     const resHttp = new responseHttp();
@@ -73,5 +73,29 @@ const eliminarMaterial = async (req,res) => {
     }
 }
 
+const consultarMaterial = async (req,res) => {
+    const { body } = req;
+    const { COD, NOMBRE } = body; 
 
-module.exports = { agregarMaterial, actualizarMaterial, eliminarMaterial }
+    const databasehelper = new dbHelper();
+    const resHttp = new responseHttp();
+
+    try {
+
+        const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_INVENTARIO(?,?)", [COD, NOMBRE]);
+        resHttp.respuesta = datos;
+        resHttp.mensaje = "Se ha consultado la accion en Materiales";
+         
+        return res.status(200).send(resHttp);
+
+    } catch (error) {
+        
+        resHttp.existeError = true;
+        resHttp.mensaje = error;
+
+        return res.status(400).send(resHttp);
+    }
+}
+
+
+module.exports = { agregarMaterial, actualizarMaterial, eliminarMaterial, consultarMaterial }
