@@ -77,7 +77,7 @@ const consultarCompra = async (req,res) => {
     const resHttp = new responseHttp();
 
     try {
-        const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_COMPRA(?,?,?,?,?,?,?,?)", [COD, FACTURA]);
+        const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_COMPRA(?,?)", [COD, FACTURA]);
         resHttp.respuesta = datos;
         resHttp.mensaje = "Se ha consultado la accion en Compras";
          
