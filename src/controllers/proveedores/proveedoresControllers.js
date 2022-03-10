@@ -82,7 +82,7 @@ const consultarProveedor = async (req,res) => {
 
     try {
       
-        const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_PROVEEDOR(?)", [cod, nombre]);
+        const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_PROVEEDOR(?,?)", [cod, nombre]);
         resHttp.respuesta = datos;
         resHttp.mensaje = "Se ha realizado la consulta en Proveedores";
          
