@@ -14,6 +14,7 @@ const agregarClientes = async (req, res) => {
     credito,
     limiteCredito,
   } = body;
+
   const databasehelper = new dbHelper();
   const resHttp = new responseHttp();
 
@@ -61,7 +62,7 @@ const eliminarClientes = async (req, res) => {
     return res.status(200).send(resHttp);
   } catch (error) {
     resHttp.existeError = true;
-    resHttp.mensaje = error;
+    resHttp.mensaje = error.message;
 
     return res.status(200).send(resHttp);
   }
@@ -88,7 +89,6 @@ const actualizarClientes = async (req, res) => {
     const datos = await databasehelper.query(
       "CALL AS_SP_ACTUALIZAR_CLIENTES(?,?,?,?,?,?,?,?,?,?)",
       [
-        codigo,
         tipoIdentificacion,
         numeroIdentificacion,
         nombre,
@@ -98,6 +98,7 @@ const actualizarClientes = async (req, res) => {
         celular,
         credito,
         limiteCredito,
+        codigo
       ]
     );
     resHttp.respuesta = datos;
