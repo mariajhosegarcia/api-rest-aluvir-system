@@ -2,11 +2,12 @@ const express = require("express");
 const app = express.Router();
 
 const { validarToken } = require("../../middlewares/token");
-const { agregarProveedor, actualizarProveedor, eliminarProveedor, consultarProveedor } = require("../../controllers/proveedores/proveedoresControllers");
+const { agregarProveedor, actualizarProveedor, eliminarProveedor, consultarProveedor, consultarProveedores } = require("../../controllers/proveedores/proveedoresControllers");
 
 app.post('/agregarProveedor', validarToken, agregarProveedor);
 app.put('/actualizarProveedor', validarToken, actualizarProveedor);
 app.delete('/eliminarProveedor', validarToken, eliminarProveedor);
-app.get('/consultarProveedor', validarToken, consultarProveedor)
+app.get('/consultarProveedor', validarToken, consultarProveedor);
+app.get('/consultarProveedores', validarToken, consultarProveedores);
 
 module.exports = app;
