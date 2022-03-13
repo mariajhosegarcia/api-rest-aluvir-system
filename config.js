@@ -17,7 +17,7 @@ const CONFIG = {
   USER: validarVariableDeEntorno("USER"),
   PASSWORD:
     process.env["ENV"] === "development"
-      ? "root"
+      ? ""
       : validarVariableDeEntorno("PASSWORD"),
   DATABASE: validarVariableDeEntorno("DATABASE"),
   DB_PORT: validarVariableDeEntorno("DB_PORT"),
