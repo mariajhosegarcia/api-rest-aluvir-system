@@ -5,10 +5,12 @@ const usuariosRoutes = require('./usuarios/usuariosRoutes');
 const sistemaRoutes = require('./sistema/sistemasRoutes');
 const bitacorasRoutes = require('./seguridad/bitacorasRoutes');
 const cuentasRoutes = require("./cuentas/cuentasRoutes");
+const clientesRoutes = require("./clientes/clientesRoutes");
 
 app.use('/usuarios', usuariosRoutes);
 app.use('/sistema', sistemaRoutes);
 app.use('/bitacora', bitacorasRoutes);
 app.use("/cuentas", cuentasRoutes);
+app.use("/clientes", clientesRoutes);
 
 module.exports = app;
