@@ -27,5 +27,30 @@ const agregarBitacora = async (req,res) => {
 
 }
 
+const consultarBitacoraPorFecha = async (req,res) => {
 
-module.exports = { agregarBitacora }
+    const request = req.query;
+
+    const databasehelper = new dbHelper();
+    const resHttp = new responseHttp();
+
+    try {
+        
+        const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_REGISTRO_BITACORA(?,?)", 
+        [request.finicio, request.ffinal]);
+        resHttp.respuesta = datos;
+
+        return res.status(200).send(resHttp);
+
+    } catch (error) {
+
+        resHttp.existeError = true;
+        resHttp.mensaje = error;
+
+        return res.status(400).send(resHttp);
+    }
+
+}
+
+
+module.exports = { agregarBitacora, consultarBitacoraPorFecha }
