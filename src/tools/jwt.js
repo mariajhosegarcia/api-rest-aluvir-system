@@ -8,7 +8,7 @@ const generarToken = (datos) => {
     }
 
     try {
-        return jwt.sign(datos, CONFIG.LLAVE_PRIVADA_TOKEN, { expiresIn: '1h' });
+        return jwt.sign(datos, CONFIG.LLAVE_PRIVADA_TOKEN, { expiresIn: '24h' });
     } catch ({ message }) {
         throw new CustomError(message);
     }

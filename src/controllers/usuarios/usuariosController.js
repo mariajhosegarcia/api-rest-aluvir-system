@@ -82,7 +82,7 @@ var ingresoApi = async (req, res) => {
 
         const token = generarToken(payload);
 
-        resHttp.respuesta = token;
+        resHttp.respuesta = {token, usuario};
         return res.status(200).send(resHttp);
 
     } catch ({ message }) {
