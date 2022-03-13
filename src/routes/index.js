@@ -3,10 +3,10 @@ const app = express.Router();
 
 const usuariosRoutes = require("./usuarios/usuariosRoutes");
 const sistemaRoutes = require("./sistema/sistemasRoutes");
-const clientesRoutes = require("./clientes/clientesRoutes");
+const cuentasRoutes = require("./cuentas/cuentasRoutes");
 
 app.use("/usuarios", usuariosRoutes);
 app.use("/sistema", sistemaRoutes);
-app.use("/clientes", clientesRoutes);
+app.use("/cuentas", cuentasRoutes);
 
 module.exports = app;
