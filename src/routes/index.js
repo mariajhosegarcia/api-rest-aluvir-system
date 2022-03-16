@@ -8,7 +8,7 @@ const bitacorasRoutes = require('./seguridad/bitacorasRoutes');
 const cuentasRoutes = require("./cuentas/cuentasRoutes");
 const clientesRoutes = require("./clientes/clientesRoutes");
 const ventasRoutes = require('./ventas/ventasRoutes');
-const empleadosRouter = require('./empleados/empleadosesRoutes');
+const empleadosRouter = require('./empleados/empleadosRoutes');
 
 app.use('/usuarios', usuariosRoutes);
 app.use('/sistema', sistemaRoutes);
