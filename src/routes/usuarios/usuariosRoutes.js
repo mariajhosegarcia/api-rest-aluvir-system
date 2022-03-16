@@ -2,11 +2,17 @@ const express = require("express");
 const app = express.Router();
 
 const { validarToken } = require("../../middlewares/token");
-const { obtenerUsuarios, agregarUsuario, ingresoApi } = require("../../controllers/usuarios/usuariosController");
+const {
+  obtenerUsuarios,
+  agregarUsuario,
+  desactivarUsuario,
+  ingresoApi,
+} = require("../../controllers/usuarios/usuariosController");
 
-app.get('/obtenerUsuarios', validarToken, obtenerUsuarios);
-app.post('/agregarUsuario', validarToken, agregarUsuario);
+app.get("/obtenerUsuarios", validarToken, obtenerUsuarios);
+app.post("/agregarUsuario", validarToken, agregarUsuario);
+app.post("/desactivarUsuario", validarToken, desactivarUsuario);
 
-app.post('/ingreso', ingresoApi);
+app.post("/ingreso", ingresoApi);
 
 module.exports = app;

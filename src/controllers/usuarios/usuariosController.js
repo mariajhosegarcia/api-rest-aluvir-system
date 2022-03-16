@@ -49,6 +49,27 @@ var agregarUsuario = async (req, res) => {
 
 }
 
+var desactivarUsuario = async (req, res) => {
+    const { body } = req;
+    const { CODIGO } = body;
+
+    const databasehelper = new dbHelper();
+    const resHttp = new responseHttp();
+
+    try {
+        const respuesta = await databasehelper.query("CALL AS_SP_DESACTIVAR_USUARIO(?)", [ CODIGO ]);
+        resHttp.respuesta = respuesta;
+
+        return res.status(200).send(resHttp);
+
+    } catch (error) {
+        resHttp.existeError = true;
+        resHttp.mensaje = error.mensaje;
+
+        return res.status(400).send(resHttp);
+    }
+
+}
 var ingresoApi = async (req, res) => {
 
     const { body } = req;
@@ -92,4 +113,4 @@ var ingresoApi = async (req, res) => {
     }
 }
 
-module.exports = { obtenerUsuarios, agregarUsuario, ingresoApi }
+module.exports = { obtenerUsuarios, agregarUsuario, desactivarUsuario, ingresoApi }

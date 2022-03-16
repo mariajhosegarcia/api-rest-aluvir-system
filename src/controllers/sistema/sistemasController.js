@@ -1,6 +1,5 @@
 const dbHelper = require("../../database/dbHelper");
 const responseHttp = require("../../tools/response");
-const { obtenerDatosToken, generarToken } = require("../../tools/jwt");
 
 var agregarAcceso = async (req,res) =>{
     
