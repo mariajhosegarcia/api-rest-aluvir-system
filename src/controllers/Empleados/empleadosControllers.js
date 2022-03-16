@@ -1,93 +1,130 @@
 const dbHelper = require("../../database/dbHelper");
 const responseHttp = require("../../tools/response");
-const { obtenerDatosToken, generarToken } = require("../../tools/jwt");
 
-var agregarEmpleado = async (req,res) =>{
-    
-    const { body } = req;
-    const { nombres, apellidos,fechaNac,sexo,direccion,telefono,celular,email } = body;
-    const databasehelper = new dbHelper();
-    const resHttp = new responseHttp();
+var agregarEmpleado = async (req, res) => {
+  const { body } = req;
+  const {
+    nombres,
+    apellidos,
+    fechaNac,
+    sexo,
+    direccion,
+    telefono,
+    celular,
+    email,
+  } = body;
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
 
-    try {
-        const datos = await databasehelper.query("CALL AS_SP_AGREGAR_EMPLEADO(?,?,?,?,?,?,?,?)", [nombres, apellidos,fechaNac,sexo,direccion,telefono,celular,email]);
-        resHttp.respuesta = datos;
-        resHttp.mensaje = "Empleado agregado correctamente";
+  try {
+    const datos = await databasehelper.query(
+      "CALL AS_SP_AGREGAR_EMPLEADO(?,?,?,?,?,?,?,?)",
+      [nombres, apellidos, fechaNac, sexo, direccion, telefono, celular, email]
+    );
+    resHttp.respuesta = datos;
+    resHttp.mensaje = "Empleado agregado correctamente";
 
-        return res.status(200).send(resHttp);
+    return res.status(200).send(resHttp);
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = Error;
 
-    } catch (error) {
-        resHttp.existeError = true;
-        resHttp.mensaje = Error;
+    return res.status(400).send(resHttp);
+  }
+};
 
-        return res.status(400).send(resHttp);
-    }
-}
+var actualizarEmpleado = async (req, res) => {
+  const { body } = req;
+  const {
+    codigo,
+    nombres,
+    apellidos,
+    fechaNac,
+    sexo,
+    direccion,
+    telefono,
+    celular,
+    email,
+  } = body;
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
 
-var actualizarEmpleado = async (req,res) =>{
-    
-    const { body } = req;
-    const { codigo, nombres, apellidos,direccion,telefono,celular,email } = body;
-    const databasehelper = new dbHelper();
-    const resHttp = new responseHttp();
+  try {
+    const datos = await databasehelper.query(
+      "CALL AS_SP_ACTUALIZAR_EMPLEADO(?,?,?,?,?,?,?,?,?)",
+      [
+        codigo,
+        nombres,
+        apellidos,
+        fechaNac,
+        sexo,
+        direccion,
+        telefono,
+        celular,
+        email,
+      ]
+    );
+    resHttp.respuesta = datos;
+    resHttp.mensaje = "El Empleado a sido Actualizado Correctamente";
 
-    try {
-        const datos = await databasehelper.query("CALL AS_SP_ACTUALIZAR_EMPLEADO(?,?,?,?,?,?,?)", [codigo, nombres, apellidos,direccion,telefono,celular,email]);
-        resHttp.respuesta = datos;
-        resHttp.mensaje = "El Empleado a sido Actualizado Correctamente";
+    return res.status(200).send(resHttp);
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = error;
 
-        return res.status(200).send(resHttp);
+    return res.status(400).send(resHttp);
+  }
+};
 
-    } catch (error) {
-        resHttp.existeError = true;
-        resHttp.mensaje = Error;
+var eliminarEmpleado = async (req, res) => {
+  const { body } = req;
+  const { codigo } = body;
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
 
-        return res.status(400).send(resHttp);
-    }
-}
+  try {
+    const datos = await databasehelper.query(
+      "CALL AS_SP_ELIMINAR_EMPLEADO(?)",
+      [codigo]
+    );
+    resHttp.respuesta = datos;
+    resHttp.mensaje = "Empleado Eliminado Exitosamente";
 
-var eliminarEmpleado = async (req,res) =>{
-    
-    const { body } = req;
-    const { codigo } = body;
-    const databasehelper = new dbHelper();
-    const resHttp = new responseHttp();
+    return res.status(200).send(resHttp);
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = Error;
 
-    try {
-        const datos = await databasehelper.query("CALL AS_SP_ELIMINAR_EMPLEADO(?)", [codigo]);
-        resHttp.respuesta = datos;
-        resHttp.mensaje = "Empleado Eliminado Exitosamente";
+    return res.status(400).send(resHttp);
+  }
+};
 
-        return res.status(200).send(resHttp);
+var consultarEmpleado = async (req, res) => {
+  const { codigo } = req.query;
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
 
-    } catch (error) {
-        resHttp.existeError = true;
-        resHttp.mensaje = Error;
+  try {
+    const datos = await databasehelper.query(
+      "CALL AS_SP_CONSULTAR_EMPLEADO(?)",
+      [codigo]
+    );
 
-        return res.status(400).send(resHttp);
-    }
-}
+    resHttp.respuesta = datos;
+    resHttp.mensaje = "Empleado Encontrado";
 
-var consultarEmpleado = async (req,res) =>{
-    
-    const { body } = req;
-    const { codigo } = req.query;
-    const databasehelper = new dbHelper();
-    const resHttp = new responseHttp();
+    return res.status(200).send(resHttp);
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = error;
 
-    try {
-        const datos = await databasehelper.query("AS_SP_CONSULTAR_EMPLEADO(?)", [codigo]);
-        resHttp.respuesta = datos;
-        resHttp.mensaje = "Empleado Encontrado";
+    return res.status(400).send(resHttp);
+  }
+};
 
-        return res.status(200).send(resHttp);
-
-    } catch (error) {
-        resHttp.existeError = true;
-        resHttp.mensaje = Error;
-
-        return res.status(400).send(resHttp);
-    }
-}
-
-module.exports = { agregarEmpleado,actualizarEmpleado,eliminarEmpleado,consultarEmpleado}
+module.exports = {
+  agregarEmpleado,
+  actualizarEmpleado,
+  eliminarEmpleado,
+  consultarEmpleado,
+};
