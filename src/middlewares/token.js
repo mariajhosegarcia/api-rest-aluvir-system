@@ -22,8 +22,6 @@ const validarToken = (req, res, next) => {
             respuesta.mensaje = "Sus credenciales expirarón";
             return res.status(401).send(respuesta);
         }
-
-        //req.idUsuario = datosUsuario.id;
         next();
 
     } catch ({ message }) {

@@ -6,11 +6,13 @@ const {
   obtenerUsuarios,
   agregarUsuario,
   desactivarUsuario,
+  cambiarImagenUsuario,
   ingresoApi,
 } = require("../../controllers/usuarios/usuariosController");
 
 app.get("/obtenerUsuarios", validarToken, obtenerUsuarios);
 app.post("/agregarUsuario", validarToken, agregarUsuario);
+app.post("/cambiarImagenUsuario", validarToken, cambiarImagenUsuario);
 app.post("/desactivarUsuario", validarToken, desactivarUsuario);
 
 app.post("/ingreso", ingresoApi);
