@@ -4,7 +4,7 @@ var app = express();
 
 var rutas = require('./src/routes/index');
 
-const port = CONFIG.PORT | 3000;
+const port = process.env.PORT || CONFIG.PORT;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
