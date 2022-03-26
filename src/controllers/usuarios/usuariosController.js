@@ -135,9 +135,9 @@ const ingresoApi = async (req, res) => {
     resHttp.respuesta = { token, usuario };
     return res.status(200).send(resHttp);
 
-  } catch ({ message }) {
+  } catch (error) {
     resHttp.existeError = true;
-    resHttp.mensaje = message;
+    resHttp.mensaje = error;
     return res.status(400).send(resHttp);
   }
 };
