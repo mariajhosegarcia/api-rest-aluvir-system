@@ -122,9 +122,4 @@ var consultarEmpleado = async (req, res) => {
   }
 };
 
-module.exports = {
-  agregarEmpleado,
-  actualizarEmpleado,
-  eliminarEmpleado,
-  consultarEmpleado,
-};
+module.exports = { agregarEmpleado, actualizarEmpleado, eliminarEmpleado, consultarEmpleado };
