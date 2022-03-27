@@ -18,7 +18,7 @@ app.use('/bitacora', bitacorasRoutes);
 app.use("/cuentas", cuentasRoutes);
 app.use("/clientes", clientesRoutes);
 app.use('/ventas', ventasRoutes);
-app.use('/empleados', empleadosRoutes);
+//app.use('/empleados', empleadosRoutes);
 app.use('/seguimiento', seguimientoRoutes);
 
 module.exports = app;
