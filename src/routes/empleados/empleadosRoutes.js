@@ -7,7 +7,7 @@ const {
   actualizarEmpleado,
   eliminarEmpleado,
   consultarEmpleado,
-} = require("../../controllers/empleados/empleadosControllers");
+} = require('../../controllers/empleados/empleadosController');
 
 app.post("/agregarEmpleado", validarToken, agregarEmpleado);
 app.put("/actualizarEmpleado", validarToken, actualizarEmpleado);

@@ -10,7 +10,7 @@ const {
   ingresoApi,
 } = require("../../controllers/usuarios/usuariosController");
 
-app.get("/obtenerUsuarios", obtenerUsuarios);
+app.get("/obtenerUsuarios" , obtenerUsuarios);
 app.post("/agregarUsuario", validarToken, agregarUsuario);
 app.post("/cambiarImagenUsuario", validarToken, cambiarImagenUsuario);
 app.post("/desactivarUsuario", validarToken, desactivarUsuario);
@@ -18,3 +18,19 @@ app.post("/desactivarUsuario", validarToken, desactivarUsuario);
 app.post("/ingreso", ingresoApi);
 
 module.exports = app;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
