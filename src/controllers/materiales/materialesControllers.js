@@ -73,7 +73,7 @@ const eliminarMaterial = async (req,res) => {
     }
 }
 
-const consultarMaterial = async (req,res) => {
+const consultarMateriales = async (req,res) => {
 
     const databasehelper = new dbHelper();
     const resHttp = new responseHttp();
@@ -93,4 +93,4 @@ const consultarMaterial = async (req,res) => {
     }
 }
 
-module.exports = { agregarMaterial, actualizarMaterial, eliminarMaterial, consultarMaterial }
+module.exports = { agregarMaterial, actualizarMaterial, eliminarMaterial, consultarMateriales }
