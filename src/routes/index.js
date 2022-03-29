@@ -12,6 +12,7 @@ const empleadosRoutes = require('./empleados/empleadosRoutes');
 const seguimientoRoutes = require('./atencionAlCliente/seguimientoRoutes');
 const categoriasRoutes = require('./categorias/categoriasRoutes');
 const materialesRoutes = require('./materiales/materialesRoutes');
+const cotizacionRouter = require('./cotizaciones/cotizacionRouter');
 
 app.use('/usuarios', usuariosRoutes);
 app.use('/sistema', sistemaRoutes);
@@ -24,5 +25,6 @@ app.use('/empleados', empleadosRoutes);
 app.use('/seguimiento', seguimientoRoutes);
 app.use('/categorias', categoriasRoutes);
 app.use('/materiales', materialesRoutes);
+app.use('/cotizaciones', cotizacionRouter);
 
 module.exports = app;
