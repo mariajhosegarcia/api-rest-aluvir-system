@@ -81,7 +81,7 @@ const cambiarImagenUsuario = async (req, res) => {
 
   try {
     const respuesta = await databasehelper.query(
-      "CALL AS_SP_CAMBIAR_IMAGEN_USUARIO(?)",
+      "CALL AS_SP_CAMBIAR_IMAGEN_USUARIO(?,?)",
       [RUTA_IMAGEN, CODIGO]
     );
     resHttp.respuesta = respuesta;
@@ -142,10 +142,28 @@ const ingresoApi = async (req, res) => {
   }
 };
 
+var consultarUltimoUsuario = async (req, res) => {
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
+
+  try {
+    const datos = await databasehelper.query("CALL AS_SP_ULTIMO_USUARIO()");
+
+    resHttp.respuesta = datos;
+    return res.status(200).send(resHttp);
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = error;
+
+    return res.status(400).send(resHttp);
+  }
+};
+
 module.exports = {
   obtenerUsuarios,
   agregarUsuario,
   desactivarUsuario,
   cambiarImagenUsuario,
   ingresoApi,
+  consultarUltimoUsuario,
 };

@@ -8,9 +8,11 @@ const {
   desactivarUsuario,
   cambiarImagenUsuario,
   ingresoApi,
+  consultarUltimoUsuario,
 } = require("../../controllers/usuarios/usuariosController");
 
-app.get("/obtenerUsuarios" , obtenerUsuarios);
+app.get("/obtenerUsuarios" , validarToken ,obtenerUsuarios);
+app.get("/consultarUltimoUsuario" , validarToken ,consultarUltimoUsuario);
 app.post("/agregarUsuario", validarToken, agregarUsuario);
 app.post("/cambiarImagenUsuario", validarToken, cambiarImagenUsuario);
 app.post("/desactivarUsuario", validarToken, desactivarUsuario);

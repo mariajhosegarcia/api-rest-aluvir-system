@@ -93,4 +93,27 @@ const consultarCategorias = async (req,res) => {
     }
 }
 
-module.exports = { agregarCategoria, actualizarCategoria, eliminarCategoria, consultarCategorias }
+const consultarCategoria = async (req,res) => {
+
+    const { body } = req;
+    const { COD } = body; 
+
+    const databasehelper = new dbHelper();
+    const resHttp = new responseHttp();
+
+    try {
+      
+        const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_CATEGORIA(?)", [COD]);
+        resHttp.respuesta = datos;
+        return res.status(200).send(resHttp);
+
+    } catch (error) {
+       
+        resHttp.existeError = true;
+        resHttp.mensaje = error;
+
+        return res.status(400).send(resHttp);
+    }
+}
+
+module.exports = { agregarCategoria, actualizarCategoria, eliminarCategoria, consultarCategorias, consultarCategoria }

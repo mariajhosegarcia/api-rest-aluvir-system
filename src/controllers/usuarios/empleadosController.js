@@ -122,4 +122,47 @@ var consultarEmpleado = async (req, res) => {
   }
 };
 
-module.exports = { agregarEmpleado, actualizarEmpleado, eliminarEmpleado, consultarEmpleado };
+var consultarEmpleados = async (req, res) => {
+
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
+
+  try {
+    const datos = await databasehelper.query("CALL AS_SP_INFO_USUARIOS()");
+
+    resHttp.respuesta = datos;
+    return res.status(200).send(resHttp);
+    
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = error;
+
+    return res.status(400).send(resHttp);
+  }
+};
+
+var consultarUltimoEmpleado = async (req, res) => {
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
+
+  try {
+    const datos = await databasehelper.query("CALL AS_SP_ULTIMO_EMPLEADO()");
+
+    resHttp.respuesta = datos;
+    return res.status(200).send(resHttp);
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = error;
+
+    return res.status(400).send(resHttp);
+  }
+};
+
+module.exports = {
+  agregarEmpleado,
+  actualizarEmpleado,
+  eliminarEmpleado,
+  consultarEmpleado,
+  consultarUltimoEmpleado,
+  consultarEmpleados
+};

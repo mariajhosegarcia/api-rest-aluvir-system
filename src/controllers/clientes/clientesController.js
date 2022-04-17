@@ -113,4 +113,68 @@ const actualizarClientes = async (req, res) => {
   }
 };
 
-module.exports = { agregarClientes, eliminarClientes, actualizarClientes };
+const consultarClientes = async (req,res) => {
+
+    const databasehelper = new dbHelper();
+    const resHttp = new responseHttp();
+
+    try {
+      
+        const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_CLIENTES()");
+        resHttp.respuesta = datos;
+        return res.status(200).send(resHttp);
+
+    } catch (error) {
+       
+        resHttp.existeError = true;
+        resHttp.mensaje = error;
+
+        return res.status(400).send(resHttp);
+    }
+}
+
+
+const consultarTiposIdentificaciones = async (req,res) => {
+
+    const databasehelper = new dbHelper();
+    const resHttp = new responseHttp();
+
+    try {
+      
+        const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_TIPOS_IDENTIFICACIONES()");
+        resHttp.respuesta = datos;
+        return res.status(200).send(resHttp);
+
+    } catch (error) {
+       
+        resHttp.existeError = true;
+        resHttp.mensaje = error;
+
+        return res.status(400).send(resHttp);
+    }
+}
+
+const consultarTipoIdentificacion = async (req,res) => {
+
+    const { codigo } = req.query;
+
+    const databasehelper = new dbHelper();
+    const resHttp = new responseHttp();
+
+    try {
+      
+        const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_TIPO_IDENTIFICACION(?)", [codigo]);
+        resHttp.respuesta = datos;
+        return res.status(200).send(resHttp);
+
+    } catch (error) {
+       
+        resHttp.existeError = true;
+        resHttp.mensaje = error;
+
+        return res.status(400).send(resHttp);
+    }
+}
+
+module.exports = { agregarClientes, eliminarClientes, actualizarClientes, 
+  consultarClientes, consultarTiposIdentificaciones, consultarTipoIdentificacion };
