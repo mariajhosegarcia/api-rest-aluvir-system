@@ -15,6 +15,8 @@ const materialesRoutes = require('./materiales/materialesRoutes');
 const cotizacionRouter = require('./cotizaciones/cotizacionRouter');
 const comprasRoutes = require('./compras/comprasRoutes');
 const catalogoRoutes = require('./catalogo/catalogoRoutes');
+const direccionesRoutes = require('./direcciones/direccionesRoutes');
+const metodospagoRoutes = require('./metodospago/metodospagoRoutes');
 
 app.use('/usuarios', usuariosRoutes);
 app.use('/sistema', sistemaRoutes);
@@ -30,5 +32,7 @@ app.use('/materiales', materialesRoutes);
 app.use('/cotizaciones', cotizacionRouter);
 app.use('/compras', comprasRoutes);
 app.use('/catalogo', catalogoRoutes);
+app.use('/direcciones', direccionesRoutes);
+app.use('/metodospago', metodospagoRoutes);
 
 module.exports = app;
