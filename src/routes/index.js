@@ -16,6 +16,8 @@ const cotizacionRouter = require('./cotizaciones/cotizacionRouter');
 const comprasRoutes = require('./compras/comprasRoutes');
 const catalogoRoutes = require('./catalogo/catalogoRoutes');
 const ordenDeTrabajoRoutes = require('./ordenDeTrabajo/ordenDeTrabajoRoutes');
+const direccionesRoutes = require('./direcciones/direccionesRoutes');
+const metodospagoRoutes = require('./metodospago/metodospagoRoutes');
 
 app.use('/usuarios', usuariosRoutes);
 app.use('/sistema', sistemaRoutes);
@@ -32,5 +34,7 @@ app.use('/cotizaciones', cotizacionRouter);
 app.use('/compras', comprasRoutes);
 app.use('/catalogo', catalogoRoutes);
 app.use('/ordenDeTrabajo', ordenDeTrabajoRoutes);
+app.use('/direcciones', direccionesRoutes);
+app.use('/metodospago', metodospagoRoutes);
 
 module.exports = app;
