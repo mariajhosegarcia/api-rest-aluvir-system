@@ -93,4 +93,30 @@ const consultarMateriales = async (req,res) => {
     }
 }
 
-module.exports = { agregarMaterial, actualizarMaterial, eliminarMaterial, consultarMateriales }
+
+const registrarIngresoMaterial = async (req,res) => {
+    
+    const { body } = req;
+    const { CODIGO, EXISTENCIA, USUARIO } = body; 
+
+    const databasehelper = new dbHelper();
+    const resHttp = new responseHttp();
+
+    try {
+        const datos = await databasehelper.query("CALL AS_SP_REGISTRAR_INGRESO_MATERIAL(?,?,?)", [ CODIGO, EXISTENCIA, USUARIO ]);
+        resHttp.respuesta = datos;
+         
+        return res.status(200).send(resHttp);
+
+    } catch (error) {
+
+        resHttp.existeError = true;
+        resHttp.mensaje = error;
+
+        return res.status(400).send(resHttp);
+        
+    }
+}
+
+
+module.exports = { agregarMaterial, actualizarMaterial, eliminarMaterial, consultarMateriales, registrarIngresoMaterial }

@@ -95,6 +95,27 @@ var consultarCotizacion = async (req, res) => {
 };
 
 
+var consultarDetallesCotizacion = async (req, res) => {
+  const { codigo } = req.body;
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
+
+  try {
+    const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_DETALLES_COTIZACION(?)", [
+      codigo,
+    ]);
+    resHttp.respuesta = datos;
+
+    return res.status(200).send(resHttp);
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = error.message;
+
+    return res.status(400).send(resHttp);
+  }
+};
+
+
 var consultarUltimaCotizacion = async (req, res) => {
   const databasehelper = new dbHelper();
   const resHttp = new responseHttp();
@@ -166,4 +187,5 @@ module.exports = {
   consultarUltimaCotizacion,
   agregarDetallesCotizacion,
   consultarCotizaciones,
+  consultarDetallesCotizacion,
 };

@@ -74,7 +74,7 @@ const eliminarProveedor = async (req,res) => {
 }
 
 const consultarProveedor = async (req,res) => {
-    const { cod } = req.query; 
+    const { cod } = req.body; 
 
     const databasehelper = new dbHelper();
     const resHttp = new responseHttp();

@@ -159,6 +159,57 @@ var consultarUltimoUsuario = async (req, res) => {
   }
 };
 
+
+var cambiarClave = async (req, res) => {
+
+  const { body } = req;
+  const { codigo, nombre, clave, claveNueva } = body;
+
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
+
+  try {
+
+    const passEncryptada = await encryptarContrasena(claveNueva);
+
+    const usuario = await databasehelper.query(
+      "CALL AS_SP_INGRESO_USUARIO(?)",
+      [nombre]
+    );
+
+    if (usuario.length === 0) {
+      resHttp.existeError = true;
+      resHttp.mensaje = "Usuario Incorrecto";
+      return res.status(400).send(resHttp);
+    }
+
+    const contrasenaCorrecta = await compararContrasena(
+      clave,
+      usuario[0][0].PASS_USUARIO
+    );
+
+    if (!contrasenaCorrecta) {
+      resHttp.existeError = true;
+      resHttp.mensaje = "Contraseña Incorrecta";
+      return res.status(400).send(resHttp);
+    }
+
+    const datos = await databasehelper.query("CALL AS_SP_NUEVA_CLAVE(?,?)", [passEncryptada, codigo]);
+
+    resHttp.respuesta = datos;
+    return res.status(200).send(resHttp);
+
+
+  }catch (error) {
+
+    resHttp.existeError = true;
+    resHttp.mensaje = error;
+
+    return res.status(400).send(resHttp);
+  }
+
+}
+
 module.exports = {
   obtenerUsuarios,
   agregarUsuario,
@@ -166,4 +217,5 @@ module.exports = {
   cambiarImagenUsuario,
   ingresoApi,
   consultarUltimoUsuario,
+  cambiarClave,
 };

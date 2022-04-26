@@ -7,7 +7,7 @@ const { agregarProveedor, actualizarProveedor, eliminarProveedor, consultarProve
 app.post('/agregarProveedor', validarToken, agregarProveedor);
 app.put('/actualizarProveedor', validarToken, actualizarProveedor);
 app.delete('/eliminarProveedor', validarToken, eliminarProveedor);
-app.get('/consultarProveedor', validarToken, consultarProveedor);
+app.post('/consultarProveedor', validarToken, consultarProveedor);
 app.get('/consultarProveedores', validarToken, consultarProveedores);
 
 module.exports = app;
