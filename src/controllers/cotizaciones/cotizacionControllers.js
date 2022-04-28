@@ -17,7 +17,7 @@ var agregarCotizacion = async (req, res) => {
     resHttp.mensaje = "Se ha agregado la cotización correctamente";
 
     return res.status(200).send(resHttp);
-    
+
   } catch (error) {
     resHttp.existeError = true;
     resHttp.mensaje = error;
@@ -94,6 +94,46 @@ var consultarCotizacion = async (req, res) => {
   }
 };
 
+var consultarCotizacionVenta = async (req, res) => {
+  const { codigo } = req.query;
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
+
+  try {
+    const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_COTIZACION_VENTA(?)", [
+      codigo,
+    ]);
+    resHttp.respuesta = datos;
+    resHttp.mensaje = "Se ha Encontrado su cotizacion con Exito";
+
+    return res.status(200).send(resHttp);
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = error.message;
+
+    return res.status(400).send(resHttp);
+  }
+};
+
+var consultarCotizacionesVenta = async (req, res) => {
+
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
+
+  try {
+    const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_COTIZACIONES_VENTA()");
+    resHttp.respuesta = datos;
+    resHttp.mensaje = "Se ha Encontrado su cotizacion con Exito";
+
+    return res.status(200).send(resHttp);
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = error;
+
+    return res.status(400).send(resHttp);
+  }
+};
+
 
 var consultarDetallesCotizacion = async (req, res) => {
   const { codigo } = req.body;
@@ -146,7 +186,7 @@ var agregarDetallesCotizacion = async (req, res) => {
 
   try {
 
-    const datos = await databasehelper.query("CALL AS_SP_AGREGAR_DETALLE_COTIZACION(?,?,?,?)", 
+    const datos = await databasehelper.query("CALL AS_SP_AGREGAR_DETALLE_COTIZACION(?,?,?,?)",
       [cotizacion, producto, cantidad, precio]);
     resHttp.respuesta = datos;
     return res.status(200).send(resHttp);
@@ -188,4 +228,6 @@ module.exports = {
   agregarDetallesCotizacion,
   consultarCotizaciones,
   consultarDetallesCotizacion,
+  consultarCotizacionVenta,
+  consultarCotizacionesVenta,
 };

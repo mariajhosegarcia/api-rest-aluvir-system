@@ -10,7 +10,9 @@ const {
   consultarUltimaCotizacion,
   agregarDetallesCotizacion,
   consultarCotizaciones,
-  consultarDetallesCotizacion
+  consultarDetallesCotizacion,
+  consultarCotizacionVenta,
+  consultarCotizacionesVenta
 } = require("../../controllers/cotizaciones/cotizacionControllers");
 
 app.post("/agregarCotizacion", validarToken, agregarCotizacion);
@@ -23,5 +25,7 @@ app.get('/consultarCotizaciones',validarToken, consultarCotizaciones);
 app.post('/consultarDetallesCotizacion', validarToken, consultarDetallesCotizacion);
 app.post('/consultarDetallesCotizacionImprimir', consultarDetallesCotizacion);
 app.get('/consultarCotizacionImprimir', consultarCotizacion);
+app.get('/consultarCotizacionVenta', consultarCotizacionVenta);
+app.get('/consultarCotizacionesVenta', consultarCotizacionesVenta);
 
 module.exports = app;
