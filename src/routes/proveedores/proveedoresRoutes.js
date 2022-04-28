@@ -9,5 +9,6 @@ app.put('/actualizarProveedor', validarToken, actualizarProveedor);
 app.delete('/eliminarProveedor', validarToken, eliminarProveedor);
 app.post('/consultarProveedor', validarToken, consultarProveedor);
 app.get('/consultarProveedores', validarToken, consultarProveedores);
+app.get('/consultarProveedoresReporte', consultarProveedores);
 
 module.exports = app;

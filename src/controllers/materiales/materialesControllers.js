@@ -11,7 +11,6 @@ const agregarMaterial = async (req,res) => {
     try {
         const datos = await databasehelper.query("CALL AS_SP_AGREGAR_INVENTARIO(?,?,?,?,?,?,?,?)", [CODIGO, NOMBRE, DETALLE, CODCATEGORIA, PRECIO, EXISTENCIA, MINIMO, MAXIMO]);
         resHttp.respuesta = datos;
-        resHttp.mensaje = "Se ha registrado la accion en Materiales";
          
         return res.status(200).send(resHttp);
 
@@ -27,16 +26,15 @@ const agregarMaterial = async (req,res) => {
 
 const actualizarMaterial = async (req,res) => {
     const { body } = req;
-    const { COD, CODIGO, NOMBRE, DETALLE, CODCATEGORIA, PRECIO, EXISTENCIA, MINIMO, MAXIMO } = body; 
+    const { COD, CODIGO, NOMBRE, DETALLE, CODCATEGORIA, PRECIO, MINIMO, MAXIMO } = body; 
 
     const databasehelper = new dbHelper();
     const resHttp = new responseHttp();
 
     try {
 
-        const datos = await databasehelper.query("CALL AS_SP_ACTUALIZAR_INVENTARIO(?,?,?,?,?,?,?,?,?)", [COD, CODIGO, NOMBRE, DETALLE, CODCATEGORIA, PRECIO, EXISTENCIA, MINIMO, MAXIMO]);
+        const datos = await databasehelper.query("CALL AS_SP_ACTUALIZAR_INVENTARIO(?,?,?,?,?,?,?,?)", [COD, CODIGO, NOMBRE, DETALLE, CODCATEGORIA, PRECIO, MINIMO, MAXIMO]);
         resHttp.respuesta = datos;
-        resHttp.mensaje = "Se ha actualizado la accion en Materiales";
          
         return res.status(200).send(resHttp);
 

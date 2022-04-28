@@ -21,5 +21,7 @@ app.get('/consultarUltimaCotizacion', validarToken, consultarUltimaCotizacion);
 app.post('/agregarDetallesCotizacion', validarToken, agregarDetallesCotizacion);
 app.get('/consultarCotizaciones',validarToken, consultarCotizaciones);
 app.post('/consultarDetallesCotizacion', validarToken, consultarDetallesCotizacion);
+app.post('/consultarDetallesCotizacionImprimir', consultarDetallesCotizacion);
+app.get('/consultarCotizacionImprimir', consultarCotizacion);
 
 module.exports = app;
