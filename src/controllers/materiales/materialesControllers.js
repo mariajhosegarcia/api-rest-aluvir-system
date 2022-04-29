@@ -91,6 +91,26 @@ const consultarMateriales = async (req,res) => {
     }
 }
 
+const materialPorAgotarse = async (req,res) => {
+
+    const databasehelper = new dbHelper();
+    const resHttp = new responseHttp();
+
+    try {
+      
+        const datos = await databasehelper.query("CALL AS_PRODUCTO_POR_AGOTARSE()");
+        resHttp.respuesta = datos;
+        return res.status(200).send(resHttp);
+
+    } catch (error) {
+       
+        resHttp.existeError = true;
+        resHttp.mensaje = error;
+
+        return res.status(400).send(resHttp);
+    }
+}
+
 
 const registrarIngresoMaterial = async (req,res) => {
     
@@ -117,4 +137,5 @@ const registrarIngresoMaterial = async (req,res) => {
 }
 
 
-module.exports = { agregarMaterial, actualizarMaterial, eliminarMaterial, consultarMateriales, registrarIngresoMaterial }
+module.exports = { agregarMaterial, actualizarMaterial, eliminarMaterial, 
+    consultarMateriales, registrarIngresoMaterial, materialPorAgotarse }

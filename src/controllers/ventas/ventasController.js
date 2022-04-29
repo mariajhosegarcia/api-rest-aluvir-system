@@ -117,4 +117,100 @@ var eliminarVentas = async (req, res) => {
   }
 };
 
-module.exports = { agregarVentas, eliminarVentas, actualizarVentas };
+var consultarVentas = async (req, res) => {
+
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
+
+  try {
+    const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_VENTAS()");
+    resHttp.respuesta = datos;
+
+    return res.status(200).send(resHttp);
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = error;
+
+    return res.status(400).send(resHttp);
+  }
+};
+
+
+var consultarVenta = async (req, res) => {
+
+  const { codigo } = req.query;
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
+
+  try {
+    const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_VENTA(?)", [codigo]);
+    resHttp.respuesta = datos;
+
+    return res.status(200).send(resHttp);
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = error;
+
+    return res.status(400).send(resHttp);
+  }
+};
+
+var consultarVentaPorFecha = async (req, res) => {
+
+  const { INICIO, FINAL } = req.query;
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
+
+  try {
+    const datos = await databasehelper.query("CALL AS_SP_CONSULTAR_VENTAS_FECHAS(?,?)", [INICIO, FINAL]);
+    resHttp.respuesta = datos;
+
+    return res.status(200).send(resHttp);
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = error;
+
+    return res.status(400).send(resHttp);
+  }
+};
+
+// REPORTES DE VENTAS
+
+var productosMasVendidos = async (req, res) => {
+
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
+
+  try {
+    const datos = await databasehelper.query("CALL AS_SP_MAS_VENDIDOS()");
+    resHttp.respuesta = datos;
+
+    return res.status(200).send(resHttp);
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = error;
+
+    return res.status(400).send(resHttp);
+  }
+};
+
+var fechaMasVentas = async (req, res) => {
+
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
+
+  try {
+    const datos = await databasehelper.query("CALL AS_SP_MAS_VENTAS()");
+    resHttp.respuesta = datos;
+
+    return res.status(200).send(resHttp);
+  } catch (error) {
+    resHttp.existeError = true;
+    resHttp.mensaje = error;
+
+    return res.status(400).send(resHttp);
+  }
+};
+
+module.exports = { agregarVentas, eliminarVentas, actualizarVentas, consultarVentas, consultarVenta, 
+  productosMasVendidos, consultarVentaPorFecha,  fechaMasVentas};
