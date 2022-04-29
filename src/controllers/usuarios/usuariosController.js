@@ -210,6 +210,38 @@ var cambiarClave = async (req, res) => {
 
 }
 
+
+var recuperarAcceso = async (req, res) => {
+
+  const { CORREO, CLAVE } = req.query;
+
+  const databasehelper = new dbHelper();
+  const resHttp = new responseHttp();
+
+  try {
+
+    const passEncryptada = await encryptarContrasena(CLAVE);
+
+    const usuario = await databasehelper.query(
+      "CALL AS_SP_CONSULTAR_USUARIO_RP(?)",
+      [CORREO]
+    );
+
+    const datos = await databasehelper.query("CALL AS_SP_NUEVA_CLAVE(?,?)", [passEncryptada, usuario[0][0].PK_ID_USUARIO]);
+    resHttp.respuesta = datos;
+    return res.status(200).send(resHttp);
+
+
+  }catch (error) {
+
+    resHttp.existeError = true;
+    resHttp.mensaje = error;
+
+    return res.status(400).send(resHttp);
+  }
+
+}
+
 module.exports = {
   obtenerUsuarios,
   agregarUsuario,
@@ -218,4 +250,5 @@ module.exports = {
   ingresoApi,
   consultarUltimoUsuario,
   cambiarClave,
+  recuperarAcceso,
 };

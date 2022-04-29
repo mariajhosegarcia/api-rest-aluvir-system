@@ -10,15 +10,17 @@ const {
   ingresoApi,
   consultarUltimoUsuario,
   cambiarClave,
+  recuperarAcceso,
 } = require("../../controllers/usuarios/usuariosController");
 
-app.get("/obtenerUsuarios" , validarToken ,obtenerUsuarios);
-app.get("/obtenerUsuariosReporte" , obtenerUsuarios);
-app.get("/consultarUltimoUsuario" , validarToken ,consultarUltimoUsuario);
+app.get("/obtenerUsuarios", validarToken, obtenerUsuarios);
+app.get("/obtenerUsuariosReporte", obtenerUsuarios);
+app.get("/consultarUltimoUsuario", validarToken, consultarUltimoUsuario);
 app.post("/agregarUsuario", validarToken, agregarUsuario);
 app.post("/cambiarImagenUsuario", validarToken, cambiarImagenUsuario);
 app.post("/desactivarUsuario", validarToken, desactivarUsuario);
-app.post('/cambiarClave', validarToken, cambiarClave);
+app.post("/cambiarClave", validarToken, cambiarClave);
+app.get("/recuperarAcceso", recuperarAcceso);
 
 app.post("/ingreso", ingresoApi);
 
